@@ -109,6 +109,20 @@ ol.qs { list-style: none; margin: 0; padding: 0; }
 .btn { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--accent); }
 
+.final { margin-top: 22px; background: var(--sheet); border-radius: 6px; border: 3px double var(--pen-red); padding-block: 20px 22px; padding-inline: 20px; display: grid; gap: 14px; }
+.final .eyebrow { color: var(--pen-red); }
+.final .big { font-family: var(--f-pen); font-size: 56px; line-height: 1; color: var(--pen-red); font-variant-numeric: tabular-nums; }
+.final .big.good { color: var(--pen-green); }
+.final .big small { font-size: 28px; color: var(--ink-soft); }
+.final p { margin: 0; max-width: 62ch; }
+.final table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.final td { padding: 8px 4px; border-bottom: 1px solid var(--rule); }
+.final td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.final tr.low td:last-child { color: var(--pen-red); }
+.final tr.high td:last-child { color: var(--pen-green); }
+.final .bar { height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; }
+.final .bar span { display: block; height: 100%; background: var(--accent); }
+.saved { font-size: 13px; color: var(--ink-soft); }
 footer { margin-top: 22px; color: var(--ink-soft); font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) { .note { animation: pop .18s ease-out; } @keyframes pop { from { transform: translateY(-4px); opacity: .4 } to { transform: none; opacity: 1 } } }
 @media (max-width: 420px) {
@@ -131,7 +145,9 @@ footer { margin-top: 22px; color: var(--ink-soft); font-size: 14px; }
 
   <main class="sheet" id="sheet" aria-live="polite"></main>
 
-  <footer>Tap an answer to see the teacher's marking. Read the green or red note before moving on, even when you get it right.</footer>
+  <section class="final" id="final" aria-labelledby="finalTitle"></section>
+
+  <footer>Tap an answer to see the teacher's marking. Read the green or red note before moving on, even when you get it right. Your answers are saved as you go. <span class="saved" id="savedNote"></span></footer>
 </div>
 
 <script>
@@ -314,8 +330,42 @@ const STORE_KEY = "p3-english-v1";
 let state = { day: 0, set: 0, answers: {} };
 
 function key(d, s, q) { return d + "-" + s + "-" + q; }
-function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+// Progress is kept in two places: this browser (instant) and the viewer's private
+// cloud record (survives other devices, cleared browser data and app restarts).
+// Answers are only ever added, never removed.
+let cloudDoc = null, cloudTimer = null;
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  if (!cloudDoc) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(() => {
+    cloudDoc.set({ answers: state.answers, set: state.set, day: state.day, updated: Date.now() })
+      .then(() => setSaved("Saved to your account."))
+      .catch(() => setSaved("Saved on this device only."));
+  }, 400);
+}
+function setSaved(t) { const el = document.getElementById("savedNote"); if (el) el.textContent = t; }
 function load() { try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {} return null; }
+function mergeAnswers(extra) {
+  let added = false;
+  for (const k in extra) { if (state.answers[k] === undefined && typeof extra[k] === "number") { state.answers[k] = extra[k]; added = true; } }
+  return added;
+}
+async function connectCloud() {
+  try {
+    if (!window.claude?.use) { setSaved("Saved on this device."); return; }
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const id = user ? await user.id() : null;
+    if (!db || !id) { setSaved("Saved on this device."); return; }
+    const ref = db.doc("data/users/" + id + "/progress");
+    const snap = await ref.get();
+    const remote = snap.exists ? snap.data() : null;
+    if (remote && remote.answers && mergeAnswers(remote.answers)) render();
+    cloudDoc = ref;
+    save();
+  } catch (e) { setSaved("Saved on this device."); }
+}
 
 function setStats(d, s) {
   const qs = DAYS[d].sets[s].qs;
@@ -378,17 +428,43 @@ function renderSheet() {
   if (st.done === st.total) {
     const msg = st.right === 10 ? "Full marks! Excellent work."
       : st.right >= 8 ? "Great job. Read the red notes again for the ones you missed."
-      : st.right >= 5 ? "Good try. Go through each red note with a grown-up, then redo this set tomorrow."
-      : "This set was tricky. Read every red note slowly, then try the set again.";
+      : st.right >= 5 ? "Good try. Go through each red note with a grown-up before the next set."
+      : "This set was tricky. Read every red note slowly with a grown-up.";
     const last = state.set === DAYS[state.day].sets.length - 1;
     html += `<div class="summary"><div class="score ${st.right >= 8 ? "good" : ""}">${st.right} / 10</div><p>${msg}</p>
-      <div class="row">${last ? "" : `<button type="button" class="btn" data-act="next">Go to Set ${state.set + 2}</button>`}
-      <button type="button" class="btn ghost" data-act="redo">Redo this set</button></div></div>`;
+      <div class="row">${last ? `<button type="button" class="btn" data-act="final">See final score</button>` : `<button type="button" class="btn" data-act="next">Go to Set ${state.set + 2}</button>`}</div></div>`;
   }
   document.getElementById("sheet").innerHTML = html;
 }
 
-function render() { renderNav(); renderSheet(); }
+function renderFinal() {
+  const day = DAYS[state.day];
+  let right = 0, done = 0, total = 0;
+  const rows = day.sets.map((s, i) => {
+    const st = setStats(state.day, i);
+    right += st.right; done += st.done; total += st.total;
+    return { name: s.name, i, ...st };
+  });
+  const complete = done === total;
+  const pct = Math.round(right / total * 100);
+  const msg = !complete
+    ? `${total - done} questions still to go. Finish all 5 sets to get your final score.`
+    : right >= 45 ? "Outstanding! You really know your stuff."
+    : right >= 38 ? "Very good work today. Look again at the sets marked in red."
+    : right >= 25 ? "A solid effort. Spend a few minutes on the red notes in your weakest set."
+    : "Today was hard, and that's how we learn. Go through the red notes with a grown-up.";
+  const weakest = complete ? rows.slice().sort((a, b) => a.right - b.right)[0] : null;
+  document.getElementById("final").innerHTML = `
+    <div class="eyebrow" id="finalTitle">${complete ? "Final score" : "Score so far"} · ${esc(day.label)}</div>
+    <div class="big ${complete && right >= 38 ? "good" : ""}">${right}<small> / ${total}</small></div>
+    <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    <p>${msg}</p>
+    <table><tbody>${rows.map(r => `<tr class="${r.done === r.total ? (r.right >= 8 ? "high" : r.right < 6 ? "low" : "") : ""}">
+      <td>Set ${r.i + 1}: ${esc(r.name)}</td><td>${r.done === r.total ? r.right + " / 10" : r.right + " / 10 (" + r.done + " done)"}</td></tr>`).join("")}</tbody></table>
+    ${weakest && weakest.right < 10 ? `<p><b>Practise next:</b> ${esc(weakest.name)} (${weakest.right} / 10).</p>` : ""}`;
+}
+
+function render() { renderNav(); renderSheet(); renderFinal(); }
 
 document.getElementById("setNav").addEventListener("click", e => {
   const b = e.target.closest("button[data-set]"); if (!b) return;
@@ -403,18 +479,18 @@ document.getElementById("sheet").addEventListener("click", e => {
   }
   const act = e.target.closest("button[data-act]"); if (!act) return;
   if (act.dataset.act === "next") { state.set++; save(); render(); document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" }); }
-  if (act.dataset.act === "redo") {
-    DAYS[state.day].sets[state.set].qs.forEach((_, i) => delete state.answers[key(state.day, state.set, i)]);
-    save(); render(); document.getElementById("sheet").scrollIntoView({ block: "start", behavior: "smooth" });
-  }
+  if (act.dataset.act === "final") document.getElementById("final").scrollIntoView({ block: "start", behavior: "smooth" });
 });
 
 function start(data) {
   const saved = (data && data.state) || load();
   if (saved && saved.answers) state = Object.assign(state, saved);
+  const local = load();
+  if (local && local.answers) mergeAnswers(local.answers);
   if (!DAYS[state.day]) state.day = 0;
   if (!DAYS[state.day].sets[state.set]) state.set = 0;
   render();
+  connectCloud();
 }
 window.claude?.hot?.snapshot?.(() => ({ state }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
