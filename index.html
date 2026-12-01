@@ -1,0 +1,421 @@
+<title>P3 Daily English</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: an exercise book. Ruled paper, red margin line holding question numbers, teacher's red/green pen for marking. */
+:root {
+  --paper: #F6F8FB;
+  --sheet: #FFFFFF;
+  --ink: #1C2640;
+  --ink-soft: #55607A;
+  --rule: #DDE5F0;
+  --margin: #E9A3A0;
+  --accent: #2C56C9;
+  --accent-ink: #FFFFFF;
+  --pen-red: #C2302A;
+  --pen-red-bg: #FCEDEC;
+  --pen-green: #23764A;
+  --pen-green-bg: #E8F5EE;
+  --chip: #EAEFF8;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-pen: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10151F; --sheet: #172031; --ink: #E5EAF4; --ink-soft: #9AA6BE; --rule: #24304A; --margin: #7A3B3B;
+  --accent: #8EA9FF; --accent-ink: #0E1424; --pen-red: #FF8077; --pen-red-bg: #3A1D1F; --pen-green: #6BD69A; --pen-green-bg: #15301F; --chip: #212C42;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10151F; --sheet: #172031; --ink: #E5EAF4; --ink-soft: #9AA6BE; --rule: #24304A; --margin: #7A3B3B;
+  --accent: #8EA9FF; --accent-ink: #0E1424; --pen-red: #FF8077; --pen-red-bg: #3A1D1F; --pen-green: #6BD69A; --pen-green-bg: #15301F; --chip: #212C42;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: grid; gap: 4px; margin-bottom: 20px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink-soft); margin: 4px 0 0; }
+
+.tally { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.tally b { font-family: var(--f-display); font-size: 22px; }
+
+nav.sets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 22px; }
+nav.sets button { font: inherit; text-align: left; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 10px; padding: 10px 10px 8px; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
+nav.sets button:hover { border-color: var(--rule); }
+nav.sets button[aria-current="true"] { background: var(--sheet); border-color: var(--accent); }
+nav.sets .n { font-size: 12px; color: var(--ink-soft); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+nav.sets .t { font-weight: 700; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+nav.sets .p { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+nav.sets .p.done { color: var(--pen-green); font-weight: 700; }
+@media (max-width: 560px) {
+  nav.sets { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  nav.sets .t { display: none; }
+  nav.sets button { text-align: center; padding: 8px 4px; }
+}
+
+.sheet { background: var(--sheet); border-radius: 6px; box-shadow: 0 1px 0 var(--rule), 0 8px 24px -16px rgba(20,30,60,.35); position: relative; overflow: hidden; }
+.sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 52px; width: 2px; background: var(--margin); }
+.sheet-head { padding: 20px 20px 16px 72px; border-bottom: 2px solid var(--rule); }
+.sheet-head h2 { font-family: var(--f-display); font-weight: 800; font-size: 24px; margin: 0; }
+.sheet-head p { margin: 4px 0 0; color: var(--ink-soft); }
+
+.passage { margin: 0; padding: 18px 20px 18px 72px; border-bottom: 2px solid var(--rule); background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px); line-height: 32px; }
+.passage h3 { font-family: var(--f-display); margin: 0 0 4px; font-size: 19px; line-height: 32px; }
+.passage p { margin: 0 0 32px; max-width: 62ch; }
+.passage p:last-child { margin-bottom: 0; }
+.passage .pnum { font-size: 12px; color: var(--ink-soft); font-weight: 700; margin-right: 6px; }
+
+ol.qs { list-style: none; margin: 0; padding: 0; }
+.q { position: relative; padding: 18px 20px 20px 72px; border-bottom: 1px solid var(--rule); }
+.q:last-child { border-bottom: 0; }
+.q .num { position: absolute; left: 0; width: 52px; top: 18px; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 18px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.q .stem { margin: 0 0 12px; font-weight: 700; max-width: 62ch; }
+.q .stem .blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--ink); margin: 0 2px; }
+.mark { position: absolute; left: 6px; top: 46px; width: 40px; text-align: center; font-family: var(--f-pen); font-size: 34px; line-height: 1; }
+.mark.ok { color: var(--pen-green); }
+.mark.no { color: var(--pen-red); }
+
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
+.opt { font: inherit; text-align: left; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; border: 2px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; min-width: 0; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible, nav.sets button:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt .k { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--chip); }
+.opt .v { min-width: 0; overflow-wrap: anywhere; padding-top: 1px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--pen-green); background: var(--pen-green-bg); }
+.opt.right .k { background: var(--pen-green); color: var(--sheet); }
+.opt.wrong { border-color: var(--pen-red); background: var(--pen-red-bg); text-decoration: line-through; text-decoration-color: var(--pen-red); }
+.opt.wrong .k { background: var(--pen-red); color: var(--sheet); }
+.opt.faded { opacity: .55; }
+
+.note { margin-top: 12px; padding: 10px 14px 12px; border-radius: 8px; border: 2px dashed currentColor; max-width: 62ch; }
+.note.ok { color: var(--pen-green); background: var(--pen-green-bg); }
+.note.no { color: var(--pen-red); background: var(--pen-red-bg); }
+.note .verdict { font-family: var(--f-pen); font-size: 24px; line-height: 1.1; }
+.note .why, .note .tip { color: var(--ink); margin: 6px 0 0; }
+.note .tip { font-family: var(--f-pen); font-size: 20px; line-height: 1.3; }
+.note .tip b { font-family: var(--f-body); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+
+.summary { padding: 22px 20px 24px 72px; border-top: 2px solid var(--rule); display: grid; gap: 12px; }
+.summary .score { font-family: var(--f-pen); font-size: 34px; color: var(--pen-red); line-height: 1; }
+.summary .score.good { color: var(--pen-green); }
+.summary p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+
+footer { margin-top: 22px; color: var(--ink-soft); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .note { animation: pop .18s ease-out; } @keyframes pop { from { transform: translateY(-4px); opacity: .4 } to { transform: none; opacity: 1 } } }
+@media (max-width: 420px) {
+  .sheet::before { left: 40px; }
+  .q, .sheet-head, .passage, .summary { padding-left: 52px; padding-right: 14px; }
+  .q .num { width: 40px; font-size: 16px; }
+  .mark { left: 0; font-size: 28px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="dayLabel">Primary 3 · Day 1</div>
+    <h1>Today's 50 English questions</h1>
+    <p class="sub">5 short sets of 10. Do one set, take a break, then do the next. Each set takes about 8–10 minutes.</p>
+    <div class="tally"><b id="tallyScore">0 / 50</b><span id="tallyText">questions answered correctly so far</span></div>
+  </header>
+
+  <nav class="sets" id="setNav" aria-label="Question sets"></nav>
+
+  <main class="sheet" id="sheet" aria-live="polite"></main>
+
+  <footer>Tap an answer to see the teacher's marking. Read the green or red note before moving on, even when you get it right.</footer>
+</div>
+
+<script>
+const DAYS = [{
+  label: "Day 1",
+  sets: [
+    { name: "Grammar", blurb: "Tenses, is/are, plurals and pronouns.", qs: [
+      { q: "My sister ___ to school every day.", o: ["walk", "walked", "walks", "walking"], a: 2,
+        e: "'My sister' is one person, the same as 'she'. When one person does something every day, we add -s to the action word: she walks.",
+        t: "he / she / it + every day → add s (walks, eats, plays)" },
+      { q: "Yesterday, we ___ a big rainbow in the sky.", o: ["saw", "see", "sees", "seen"], a: 0,
+        e: "'Yesterday' tells us it already happened, so we use the past tense. The past tense of 'see' is 'saw'. 'Seen' needs a helper word in front, like 'we have seen'.",
+        t: "Time words like yesterday, last week and two days ago → past tense" },
+      { q: "Look! The children ___ playing in the park.", o: ["is", "was", "are", "be"], a: 2,
+        e: "'Look!' means it is happening right now. 'The children' means more than one child, so we use 'are'.",
+        t: "One → is. More than one → are." },
+      { q: "There ___ many apples in the basket.", o: ["is", "are", "has", "was"], a: 1,
+        e: "'Many apples' means more than one apple, so we use 'are'. We would say 'There is one apple' for only one.",
+        t: "Look at the word after 'There ___' and count it." },
+      { q: "Mum bought three ___ of tissue paper.", o: ["box", "boxs", "boxies", "boxes"], a: 3,
+        e: "Words that end in x, s, sh or ch add -es to show more than one. So box becomes boxes.",
+        t: "x, s, sh, ch → add -es (foxes, buses, dishes, watches)" },
+      { q: "Tom and I ___ best friends.", o: ["are", "is", "am", "was"], a: 0,
+        e: "'Tom and I' means two people. Two people together are 'we', and we say 'we are'.",
+        t: "Swap 'Tom and I' for 'we' to check: We are best friends." },
+      { q: "The ___ ran into a hole when they saw the cat.", o: ["mouses", "mice", "mouse", "mices"], a: 1,
+        e: "'They' tells us there is more than one. More than one mouse is 'mice'. This word changes instead of adding -s.",
+        t: "mouse → mice, child → children, foot → feet, tooth → teeth" },
+      { q: "Be quiet! The baby ___.", o: ["sleeps", "slept", "sleep", "is sleeping"], a: 3,
+        e: "'Be quiet!' tells us the baby is sleeping right now. For something happening now, we use is/am/are + -ing.",
+        t: "Happening now → is / am / are + ing" },
+      { q: "Ali gave the storybook to Mei Ling and ___.", o: ["I", "me", "my", "mine"], a: 1,
+        e: "Cover up 'Mei Ling and'. Would you say 'Ali gave the storybook to I' or 'to me'? 'To me' sounds right, so 'me' is correct.",
+        t: "Take away the other person, then read the sentence again." },
+      { q: "She has already ___ her lunch.", o: ["eat", "ate", "eating", "eaten"], a: 3,
+        e: "After 'has' or 'have', we use a special past form. eat → ate → eaten. So we say 'has eaten'. 'Has ate' is wrong.",
+        t: "has / have + eaten, gone, written, seen, done" }
+    ]},
+    { name: "Vocabulary", blurb: "Word meanings, opposites and group words.", qs: [
+      { q: "After the long walk, Grandpa was so weary that he fell asleep at once. What does 'weary' mean?", o: ["angry", "very tired", "hungry", "happy"], a: 1,
+        e: "The clue is 'fell asleep at once'. People fall asleep quickly when they are very tired.",
+        t: "Read the whole sentence. Clue words are usually nearby." },
+      { q: "Which word is the OPPOSITE of 'generous'?", o: ["kind", "helpful", "selfish", "rich"], a: 2,
+        e: "A generous person likes to share and give. A selfish person keeps things for themselves. Kind and helpful are close in meaning to generous, so they are not opposites.",
+        t: "Opposite = antonym" },
+      { q: "The puppy was timid and hid behind the sofa when visitors came. What does 'timid' mean?", o: ["shy and easily frightened", "loud and noisy", "naughty", "sleepy"], a: 0,
+        e: "The puppy hid when strangers came. Animals hide when they feel scared. So timid means shy and easily frightened.",
+        t: "Ask yourself: what feeling makes someone act like that?" },
+      { q: "Which word means 'very big'?", o: ["tiny", "narrow", "enormous", "shallow"], a: 2,
+        e: "Enormous means very, very big, like an elephant. Tiny means very small. Narrow means not wide. Shallow means not deep.",
+        t: "Other words for big: huge, gigantic, massive" },
+      { q: "The teacher asked us to ___ our hands if we knew the answer.", o: ["rise", "raise", "grow", "rose"], a: 1,
+        e: "We raise something when we lift it up ourselves, like a hand. 'Rise' is for things that go up on their own, like the sun. 'Rose' is the past tense of rise.",
+        t: "I raise my hand. The sun rises." },
+      { q: "Choose the correct group word: a ___ of fish.", o: ["herd", "flock", "pack", "school"], a: 3,
+        e: "A group of fish is called a school. A herd is for cows, a flock is for birds or sheep, and a pack is for wolves.",
+        t: "herd of cows · flock of birds · pack of wolves · school of fish" },
+      { q: "Mother was furious when she saw the broken vase. What does 'furious' mean?", o: ["very angry", "very sad", "surprised", "pleased"], a: 0,
+        e: "Seeing something broken would upset Mother. 'Furious' is a strong word that means very, very angry.",
+        t: "Strong feeling words: furious (very angry), terrified (very scared), delighted (very happy)" },
+      { q: "Which word means the SAME as 'begin'?", o: ["end", "finish", "start", "stop"], a: 2,
+        e: "Begin and start both mean to do the first part of something. End, finish and stop mean the opposite.",
+        t: "Same meaning = synonym" },
+      { q: "Which word is the OPPOSITE of 'ancient'?", o: ["old", "modern", "broken", "huge"], a: 1,
+        e: "Ancient means very, very old, like the pyramids. The opposite is modern, which means new and of today. 'Old' means nearly the same as ancient, so it cannot be the opposite.",
+        t: "Cross out words that mean the same first." },
+      { q: "The chicken rice was so delicious that Ben asked for a second plate. What does 'delicious' mean?", o: ["very spicy", "tastes very good", "very cold", "very expensive"], a: 1,
+        e: "The clue is that Ben wanted a second plate. We only ask for more when food tastes very good.",
+        t: "Other words: tasty, yummy, scrumptious" }
+    ]},
+    { name: "Prepositions & Connectors", blurb: "in / on / at / into, and joining words like but, so, because.", qs: [
+      { q: "The cat is hiding ___ the bed, so we cannot see it.", o: ["on", "beside", "under", "at"], a: 2,
+        e: "We cannot see the cat, so it must be below the bed. 'Under' means below. If it were on or beside the bed, we would be able to see it.",
+        t: "Use the clue in the sentence: 'cannot see it'." },
+      { q: "My birthday is ___ May.", o: ["on", "in", "at", "by"], a: 1,
+        e: "We use 'in' for months, years and seasons: in May, in 2026, in the holidays.",
+        t: "in + month / year · on + day / date · at + clock time" },
+      { q: "The lesson starts ___ 8 o'clock.", o: ["at", "in", "on", "by"], a: 0,
+        e: "We use 'at' for an exact time on the clock: at 8 o'clock, at noon, at recess.",
+        t: "in + month / year · on + day / date · at + clock time" },
+      { q: "We will visit the zoo ___ Saturday.", o: ["in", "at", "on", "to"], a: 2,
+        e: "We use 'on' for days and dates: on Saturday, on 1 December, on my birthday.",
+        t: "in + month / year · on + day / date · at + clock time" },
+      { q: "Sam jumped ___ the pool with a big splash.", o: ["in", "into", "at", "on"], a: 1,
+        e: "Sam moved from outside the pool to inside it. When something moves from outside to inside, we use 'into'.",
+        t: "into = moving inside. in = already inside (Sam is swimming in the pool)." },
+      { q: "I wanted to play outside, ___ it was raining.", o: ["and", "so", "because", "but"], a: 3,
+        e: "The two parts don't go together: I wanted to play, but the rain stopped me. 'But' joins two ideas that go against each other.",
+        t: "but = there is a problem or a surprise" },
+      { q: "Mei was hungry, ___ she ate a sandwich.", o: ["so", "but", "because", "or"], a: 0,
+        e: "Being hungry is the reason. Eating a sandwich is what happened because of it. 'So' shows what happened next as a result.",
+        t: "reason + so + result: I was tired, so I slept." },
+      { q: "We stayed indoors ___ it was very hot.", o: ["so", "because", "but", "or"], a: 1,
+        e: "Why did we stay indoors? Because it was very hot. 'Because' gives the reason.",
+        t: "If you can ask 'Why?', the answer starts with 'because'." },
+      { q: "You can have orange juice ___ milk, but not both.", o: ["and", "so", "or", "because"], a: 2,
+        e: "'Not both' means you must choose only one. We use 'or' when there is a choice.",
+        t: "or = choose one" },
+      { q: "___ it was late at night, Dad was still working.", o: ["Because", "Although", "So", "And"], a: 1,
+        e: "It is late, so you would expect Dad to stop working. But he is still working. 'Although' shows that something surprising happens anyway.",
+        t: "Never use 'but' in the same sentence as 'although'." }
+    ]},
+    { name: "Punctuation & Spelling", blurb: "Capital letters, end marks, commas, apostrophes and tricky words.", qs: [
+      { q: "Which sentence is written correctly?", o: ["my friend lives in singapore.", "My friend lives in singapore.", "My friend lives in Singapore.", "my Friend lives in Singapore."], a: 2,
+        e: "Every sentence starts with a capital letter. Names of places like Singapore also need a capital letter. 'Friend' is an ordinary word, so it does not need one.",
+        t: "Capitals: start of a sentence, names, places, days, months, and 'I'" },
+      { q: "Which word is spelt correctly?", o: ["becuase", "because", "becaus", "beacause"], a: 1,
+        e: "It is spelt b-e-c-a-u-s-e. A trick to remember it: Big Elephants Can Always Understand Small Elephants.",
+        t: "Make up a silly sentence to remember a tricky spelling." },
+      { q: "Choose the correct punctuation mark: What a beautiful garden___", o: [".", "?", "!", ","], a: 2,
+        e: "This sentence shows a strong feeling (wow!). It starts with 'What', but it is not asking anything. Sentences that begin 'What a...' to show surprise end with an exclamation mark.",
+        t: "Strong feeling → !  Asking something → ?" },
+      { q: "Choose the correct punctuation mark: Where are you going___", o: ["!", ".", "?", ","], a: 2,
+        e: "This sentence asks something and needs an answer. Questions end with a question mark.",
+        t: "Question words: who, what, where, when, why, how" },
+      { q: "The ___ tail is wagging happily. (There is one dog.)", o: ["dogs", "dog's", "dogs'", "dog,s"], a: 1,
+        e: "The tail belongs to one dog. To show that something belongs to someone, add an apostrophe and s: the dog's tail. 'Dogs'' is used when there are many dogs.",
+        t: "one owner → 's (the girl's bag, Ali's pencil)" },
+      { q: "We built sandcastles at the ___.", o: ["beech", "beatch", "beach", "beache"], a: 2,
+        e: "'Beach' (sea and sand) sounds the same as 'beech' (a kind of tree) but means something different. Words like these are called homophones.",
+        t: "A beach is by the sea, and both have 'ea'." },
+      { q: "Which sentence uses commas correctly?", o: ["I bought eggs bread milk and butter.", "I bought, eggs bread, milk and butter.", "I bought eggs, bread, milk, and, butter.", "I bought eggs, bread, milk and butter."], a: 3,
+        e: "In a list, put a comma between the items. Before the last item, write 'and' instead of a comma.",
+        t: "item, item, item and item" },
+      { q: "Please speak louder. I cannot ___ you.", o: ["here", "hear", "hair", "heard"], a: 1,
+        e: "'Hear' is what your ears do. 'Here' means this place. They sound the same but are spelt differently.",
+        t: "hEAR has an EAR inside it." },
+      { q: "Which month is spelt correctly?", o: ["Febuary", "Feburary", "February", "Febrary"], a: 2,
+        e: "It is spelt F-e-b-r-u-a-r-y. Many people forget the first 'r' because we don't say it clearly. Say it slowly: Feb-ru-ar-y.",
+        t: "Say tricky words slowly, sound by sound, when you spell them." },
+      { q: "Which sentence is punctuated correctly?", o: ["“Come here, said Mum.”", "Come here,” said Mum.", "“Come here,” said Mum.", "“Come here” said Mum."], a: 2,
+        e: "Speech marks go around only the words that are spoken: Come here. A comma goes inside the speech marks, just before 'said Mum'.",
+        t: "“Spoken words + comma,” said someone." }
+    ]},
+    { name: "Comprehension", blurb: "Read the story carefully, then answer. You can scroll back up to check.",
+      passage: { title: "Rani's Lost Kite", paras: [
+        "On Saturday morning, Rani and her younger brother, Arjun, went to the field near their block to fly their new kite. It was red and yellow, with a long tail made of ribbons. The wind was strong, and soon the kite was flying high above the trees.",
+        "Suddenly, a strong gust of wind blew. The string slipped out of Arjun's hands! The kite floated away and got stuck in the branches of a tall tree. Arjun's eyes filled with tears.",
+        "“Don't cry,” said Rani gently. “Let's ask someone for help.”",
+        "They saw Mr Tan, the friendly gardener, trimming the bushes nearby. He fetched a long pole and carefully pushed the kite free. It fluttered down onto the grass, a little torn but still in one piece.",
+        "“Thank you, Mr Tan!” the children shouted. That evening, Rani helped Arjun mend the torn part with tape. From then on, Arjun always tied the string around his wrist."
+      ]},
+      qs: [
+      { q: "When did Rani and Arjun fly their kite?", o: ["On Sunday morning", "On Saturday morning", "On Saturday evening", "After school"], a: 1,
+        e: "The very first sentence says 'On Saturday morning'. Saturday evening was when they mended the kite, not when they flew it.",
+        t: "For 'when' questions, look for time words in the story." },
+      { q: "What colours was the kite?", o: ["Red and yellow", "Red and blue", "Yellow and green", "Only red"], a: 0,
+        e: "Paragraph 1 says: 'It was red and yellow'.",
+        t: "Find the exact sentence in the story before you choose." },
+      { q: "Who is older, Rani or Arjun?", o: ["Arjun, because he held the string", "Rani, because Arjun is her younger brother", "Arjun, because he cried", "We cannot tell from the story"], a: 1,
+        e: "The story says 'her younger brother, Arjun'. If Arjun is younger, then Rani must be older.",
+        t: "Sometimes the answer isn't written out. You work it out from clues." },
+      { q: "Why did the kite fly away?", o: ["Rani let go of the string", "A branch cut the string", "A strong gust of wind made the string slip out of Arjun's hands", "Mr Tan pulled the string"], a: 2,
+        e: "Paragraph 2 says a strong gust of wind blew and the string slipped out of Arjun's hands. Arjun was holding the string, not Rani.",
+        t: "Check carefully WHO did what." },
+      { q: "'Arjun's eyes filled with tears.' How did Arjun feel?", o: ["Excited", "Angry", "Bored", "Upset"], a: 3,
+        e: "Tears usually mean someone is sad or upset. Arjun had just lost his new kite.",
+        t: "Actions show feelings: tears = sad, jumping = excited, stamping feet = angry" },
+      { q: "In the story, what does the word 'gust' mean?", o: ["A sudden, strong rush of wind", "A light shower of rain", "A loud noise", "A kind of bird"], a: 0,
+        e: "The story says 'a strong gust of wind blew', and then the string slipped away. So a gust is a sudden, strong rush of wind.",
+        t: "Read the words around a new word to guess what it means." },
+      { q: "How did Mr Tan get the kite down?", o: ["He climbed the tree", "He shook the tree", "He used a ladder", "He pushed it free with a long pole"], a: 3,
+        e: "Paragraph 4 says: 'He fetched a long pole and carefully pushed the kite free.'",
+        t: "For 'how' questions, look for what the person did." },
+      { q: "What was the kite like when it came down?", o: ["Brand new", "Broken into many pieces", "A little torn, but still in one piece", "Wet and muddy"], a: 2,
+        e: "The story says it was 'a little torn but still in one piece'. 'In one piece' means it was not broken apart.",
+        t: "'In one piece' = whole, not broken" },
+      { q: "Which words best describe Rani?", o: ["Kind and calm", "Selfish and rude", "Lazy and sleepy", "Scared and shy"], a: 0,
+        e: "Rani spoke gently to Arjun, told him not to cry, thought of asking for help, and later helped him mend the kite. These things show she is kind and calm.",
+        t: "To describe a character, look at what the person says and does." },
+      { q: "Why did Arjun always tie the string around his wrist after that day?", o: ["Because Mr Tan told him to", "So that the kite would not fly away again", "Because the string was too short", "So that Rani could not take the kite"], a: 1,
+        e: "Arjun learnt a lesson. If the string is tied to his wrist, it cannot slip out of his hands, so the kite will not fly away again.",
+        t: "Think: what went wrong before? The new action stops it happening again." }
+    ]}
+  ]
+}];
+
+const LETTERS = ["A", "B", "C", "D"];
+const STORE_KEY = "p3-english-v1";
+let state = { day: 0, set: 0, answers: {} };
+
+function key(d, s, q) { return d + "-" + s + "-" + q; }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+function load() { try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {} return null; }
+
+function setStats(d, s) {
+  const qs = DAYS[d].sets[s].qs;
+  let done = 0, right = 0;
+  qs.forEach((q, i) => { const a = state.answers[key(d, s, i)]; if (a !== undefined) { done++; if (a === q.a) right++; } });
+  return { done, right, total: qs.length };
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function stemHTML(s) { return esc(s).replace("___", '<span class="blank" aria-label="blank"></span>'); }
+
+function renderNav() {
+  const day = DAYS[state.day];
+  document.getElementById("setNav").innerHTML = day.sets.map((s, i) => {
+    const st = setStats(state.day, i);
+    const finished = st.done === st.total;
+    return `<button type="button" data-set="${i}" aria-current="${i === state.set}">
+      <span class="n">Set ${i + 1}</span><span class="t">${esc(s.name)}</span>
+      <span class="p ${finished ? "done" : ""}">${finished ? st.right + "/10 ✓" : st.done + "/10"}</span></button>`;
+  }).join("");
+  let right = 0, total = 0;
+  day.sets.forEach((s, i) => { const st = setStats(state.day, i); right += st.right; total += st.total; });
+  document.getElementById("tallyScore").textContent = right + " / " + total;
+  document.getElementById("dayLabel").textContent = "Primary 3 · " + day.label;
+}
+
+function renderSheet() {
+  const set = DAYS[state.day].sets[state.set];
+  let html = `<div class="sheet-head"><h2>Set ${state.set + 1}: ${esc(set.name)}</h2><p>${esc(set.blurb)}</p></div>`;
+  if (set.passage) {
+    html += `<article class="passage"><h3>${esc(set.passage.title)}</h3>` +
+      set.passage.paras.map((p, i) => `<p><span class="pnum">${i + 1}</span>${esc(p)}</p>`).join("") + `</article>`;
+  }
+  html += `<ol class="qs">` + set.qs.map((q, qi) => {
+    const chosen = state.answers[key(state.day, state.set, qi)];
+    const answered = chosen !== undefined;
+    const ok = answered && chosen === q.a;
+    const opts = q.o.map((o, oi) => {
+      let cls = "opt";
+      if (answered) {
+        if (oi === q.a) cls += " right";
+        else if (oi === chosen) cls += " wrong";
+        else cls += " faded";
+      }
+      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}" ${answered ? "disabled" : ""}>
+        <span class="k">${LETTERS[oi]}</span><span class="v">${esc(o)}</span></button>`;
+    }).join("");
+    let note = "";
+    if (answered) {
+      note = `<div class="note ${ok ? "ok" : "no"}">
+        <div class="verdict">${ok ? "Correct! Well done." : "Not quite. The answer is " + LETTERS[q.a] + ": " + esc(q.o[q.a])}</div>
+        <p class="why">${esc(q.e)}</p>
+        <p class="tip"><b>Remember</b>${esc(q.t)}</p></div>`;
+    }
+    return `<li class="q"><span class="num">${qi + 1}</span>${answered ? `<span class="mark ${ok ? "ok" : "no"}" aria-hidden="true">${ok ? "✓" : "✗"}</span>` : ""}
+      <p class="stem">${stemHTML(q.q)}</p><div class="opts" role="group" aria-label="Choices for question ${qi + 1}">${opts}</div>${note}</li>`;
+  }).join("") + `</ol>`;
+
+  const st = setStats(state.day, state.set);
+  if (st.done === st.total) {
+    const msg = st.right === 10 ? "Full marks! Excellent work."
+      : st.right >= 8 ? "Great job. Read the red notes again for the ones you missed."
+      : st.right >= 5 ? "Good try. Go through each red note with a grown-up, then redo this set tomorrow."
+      : "This set was tricky. Read every red note slowly, then try the set again.";
+    const last = state.set === DAYS[state.day].sets.length - 1;
+    html += `<div class="summary"><div class="score ${st.right >= 8 ? "good" : ""}">${st.right} / 10</div><p>${msg}</p>
+      <div class="row">${last ? "" : `<button type="button" class="btn" data-act="next">Go to Set ${state.set + 2}</button>`}
+      <button type="button" class="btn ghost" data-act="redo">Redo this set</button></div></div>`;
+  }
+  document.getElementById("sheet").innerHTML = html;
+}
+
+function render() { renderNav(); renderSheet(); }
+
+document.getElementById("setNav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-set]"); if (!b) return;
+  state.set = +b.dataset.set; save(); render();
+  document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" });
+});
+document.getElementById("sheet").addEventListener("click", e => {
+  const opt = e.target.closest("button.opt");
+  if (opt && !opt.disabled) {
+    state.answers[key(state.day, state.set, +opt.dataset.q)] = +opt.dataset.o;
+    save(); render(); return;
+  }
+  const act = e.target.closest("button[data-act]"); if (!act) return;
+  if (act.dataset.act === "next") { state.set++; save(); render(); document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" }); }
+  if (act.dataset.act === "redo") {
+    DAYS[state.day].sets[state.set].qs.forEach((_, i) => delete state.answers[key(state.day, state.set, i)]);
+    save(); render(); document.getElementById("sheet").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+});
+
+function start(data) {
+  const saved = (data && data.state) || load();
+  if (saved && saved.answers) state = Object.assign(state, saved);
+  if (!DAYS[state.day]) state.day = 0;
+  if (!DAYS[state.day].sets[state.set]) state.set = 0;
+  render();
+}
+window.claude?.hot?.snapshot?.(() => ({ state }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
