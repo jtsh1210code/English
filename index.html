@@ -43,6 +43,14 @@ h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 6vw
 .tally { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .tally b { font-family: var(--f-display); font-size: 22px; }
 
+nav.days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+nav.days button { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--rule); background: transparent; color: var(--ink-soft); cursor: pointer; }
+nav.days button[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+nav.days button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qtag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pen-red); margin-bottom: 4px; }
+details.reread { border-bottom: 2px solid var(--rule); }
+details.reread summary { cursor: pointer; padding: 14px 20px 14px 72px; font-weight: 700; color: var(--accent); }
+details.reread .passage { border-bottom: 0; }
 nav.sets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 22px; }
 nav.sets button { font: inherit; text-align: left; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 10px; padding: 10px 10px 8px; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
 nav.sets button:hover { border-color: var(--rule); }
@@ -52,7 +60,7 @@ nav.sets .t { font-weight: 700; font-size: 14px; line-height: 1.2; overflow-wrap
 nav.sets .p { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 nav.sets .p.done { color: var(--pen-green); font-weight: 700; }
 @media (max-width: 560px) {
-  nav.sets { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  nav.sets { gap: 6px; }
   nav.sets .t { display: none; }
   nav.sets button { text-align: center; padding: 8px 4px; }
 }
@@ -126,6 +134,7 @@ ol.qs { list-style: none; margin: 0; padding: 0; }
 footer { margin-top: 22px; color: var(--ink-soft); font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) { .note { animation: pop .18s ease-out; } @keyframes pop { from { transform: translateY(-4px); opacity: .4 } to { transform: none; opacity: 1 } } }
 @media (max-width: 420px) {
+  details.reread summary { padding-left: 52px; }
   .sheet::before { left: 40px; }
   .q, .sheet-head, .passage, .summary { padding-left: 52px; padding-right: 14px; }
   .q .num { width: 40px; font-size: 16px; }
@@ -135,6 +144,7 @@ footer { margin-top: 22px; color: var(--ink-soft); font-size: 14px; }
 
 <div class="wrap">
   <header>
+    <nav class="days" id="dayNav" aria-label="Choose a day"></nav>
     <div class="eyebrow" id="dayLabel">Primary 3 · Day 1</div>
     <h1>Today's 50 English questions</h1>
     <p class="sub">5 short sets of 10. Do one set, take a break, then do the next. Each set takes about 8–10 minutes.</p>
@@ -323,6 +333,178 @@ const DAYS = [{
         t: "Think: what went wrong before? The new action stops it happening again." }
     ]}
   ]
+}, {
+  label: "Day 2",
+  sets: [
+    { name: "Grammar", blurb: "Tenses, is/are, plurals and pronouns.", qs: [
+      { q: "Every morning, Grandma ___ her plants.", o: ["water", "waters", "watering", "watered"], a: 1,
+        e: "Grandma is one person, the same as 'she'. 'Every morning' tells us she does it again and again. So we add -s: she waters.",
+        t: "he / she / it + every day → add s" },
+      { q: "Last Sunday, my family ___ to East Coast Park.", o: ["go", "goes", "went", "gone"], a: 2,
+        e: "'Last Sunday' has already happened, so we need the past tense. The past tense of 'go' is 'went'. 'Gone' needs a helper word, like 'have gone'.",
+        t: "go → went → gone (has gone)" },
+      { q: "The books on the shelf ___ very old.", o: ["is", "are", "was", "has"], a: 1,
+        e: "This one is a trap! The word just before the blank is 'shelf' (only one). But what is old? The books, and there are many books. So we use 'are'.",
+        t: "Ask: who or what is the sentence really about?" },
+      { q: "I ___ my homework right now, so I cannot play.", o: ["do", "did", "am doing", "does"], a: 2,
+        e: "'Right now' means it is happening at this moment. We use is/am/are + -ing. With 'I', we always use 'am'.",
+        t: "I am · he/she/it is · we/they/you are" },
+      { q: "There are five ___ in the farmyard.", o: ["sheeps", "sheep", "sheepes", "shep"], a: 1,
+        e: "'Sheep' stays the same for one or many. One sheep, five sheep. We never write 'sheeps'.",
+        t: "These stay the same: sheep, deer, fish" },
+      { q: "This pencil case belongs to me. It is ___.", o: ["me", "my", "mine", "I"], a: 2,
+        e: "When there is no thing after the word, use 'mine'. We say 'my pencil case', but 'It is mine'.",
+        t: "my + thing (my bag) · mine on its own (It is mine.)" },
+      { q: "The two ___ shared a big plate of fried rice.", o: ["child", "childs", "children", "childrens"], a: 2,
+        e: "'Two' means more than one. More than one child is 'children'. This word changes instead of adding -s, so 'childs' and 'childrens' are wrong.",
+        t: "child → children, man → men, woman → women" },
+      { q: "Mrs Lim is our teacher. We like ___ very much.", o: ["she", "her", "hers", "herself"], a: 1,
+        e: "After an action word like 'like', we use 'her', not 'she'. Read it aloud: 'We like she' sounds wrong. 'We like her' sounds right.",
+        t: "She likes us. We like her." },
+      { q: "Dad ___ dinner when the phone rang.", o: ["cooks", "is cooking", "was cooking", "cook"], a: 2,
+        e: "Both things happened in the past. Dad was in the middle of cooking, and then the phone rang. For an action that was going on in the past, use was/were + -ing.",
+        t: "was / were + ing ... when ... (past)" },
+      { q: "Have you ever ___ a real tiger?", o: ["see", "saw", "seen", "seeing"], a: 2,
+        e: "After 'have' or 'has', we use the special past form. see → saw → seen. So: Have you ever seen...?",
+        t: "has / have + seen, eaten, gone, done" }
+    ]},
+    { name: "Vocabulary", blurb: "Word meanings, opposites and group words.", qs: [
+      { q: "The newborn baby was so tiny that she fit in Dad's two hands. What does 'tiny' mean?", o: ["very small", "very cute", "very heavy", "very loud"], a: 0,
+        e: "The clue is 'fit in Dad's two hands'. Only something very small can fit in two hands.",
+        t: "Other words for small: little, minute, petite" },
+      { q: "Which word is the OPPOSITE of 'brave'?", o: ["bold", "cowardly", "strong", "fearless"], a: 1,
+        e: "A brave person is not afraid. A cowardly person gets scared easily and runs away. 'Bold' and 'fearless' mean nearly the same as brave, so they are not opposites.",
+        t: "Cross out the words that mean the same first." },
+      { q: "The path was slippery after the rain, so Mum walked slowly. What does 'slippery' mean?", o: ["smooth and wet, so you might slide", "full of holes", "very dry", "crowded with people"], a: 0,
+        e: "Rain makes the ground wet, and Mum walked slowly to be careful. A slippery path is smooth and wet, so you could slide and fall.",
+        t: "Look for the cause (rain) and what people do (walk slowly)." },
+      { q: "Choose the correct group word: a ___ of bees.", o: ["flock", "herd", "swarm", "school"], a: 2,
+        e: "A big group of bees flying together is called a swarm. Flock is for birds, herd is for cows and school is for fish.",
+        t: "swarm of bees · bunch of grapes · bouquet of flowers" },
+      { q: "Which word means the SAME as 'quickly'?", o: ["slowly", "rapidly", "quietly", "carefully"], a: 1,
+        e: "Rapidly means very fast, just like quickly. Slowly is the opposite.",
+        t: "Same meaning = synonym" },
+      { q: "Jia Hui was delighted when she won first prize. What does 'delighted' mean?", o: ["very happy", "very nervous", "a little bored", "very tired"], a: 0,
+        e: "Winning first prize makes people very happy. 'Delighted' is a strong word for very happy.",
+        t: "Strong feeling words: delighted, furious, terrified" },
+      { q: "Please ___ the lights when you leave the room.", o: ["switch off", "switch on", "turn up", "put on"], a: 0,
+        e: "When you leave a room, you don't need the lights any more. 'Switch off' means to stop the power. 'Switch on' is the opposite.",
+        t: "switch on / switch off · turn on / turn off" },
+      { q: "Which word is the OPPOSITE of 'noisy'?", o: ["loud", "quiet", "busy", "crowded"], a: 1,
+        e: "Noisy means making a lot of sound. Quiet means making very little sound. 'Loud' means nearly the same as noisy.",
+        t: "Opposite = antonym" },
+      { q: "The old bridge was fragile, so only one person could cross at a time. What does 'fragile' mean?", o: ["easily broken", "very long", "brand new", "very strong"], a: 0,
+        e: "Only one person could cross at a time, because too many people might break it. Fragile means easily broken.",
+        t: "Glass and eggs are fragile too." },
+      { q: "Which word does NOT belong with the others?", o: ["apple", "banana", "carrot", "mango"], a: 2,
+        e: "Apple, banana and mango are all fruits. A carrot is a vegetable, so it does not belong.",
+        t: "Find what most of the words have in common, then spot the odd one out." }
+    ]},
+    { name: "Prepositions & Connectors", blurb: "Position and time words, and joining words.", qs: [
+      { q: "The bird flew ___ the open window.", o: ["through", "under", "on", "at"], a: 0,
+        e: "The bird went in one side of the window and out the other side. When something passes from one side to the other, we use 'through'.",
+        t: "through a window, a tunnel, a door" },
+      { q: "We have our school holidays ___ June.", o: ["on", "at", "in", "by"], a: 2,
+        e: "June is a month. We use 'in' for months, years and seasons.",
+        t: "in + month / year · on + day / date · at + clock time" },
+      { q: "My cousin was born ___ 5 March.", o: ["in", "on", "at", "to"], a: 1,
+        e: "Careful! March is a month, but '5 March' is an exact date. We use 'on' for dates: on 5 March, on my birthday.",
+        t: "in March, but on 5 March" },
+      { q: "The library opens ___ 10 a.m.", o: ["at", "in", "on", "for"], a: 0,
+        e: "10 a.m. is an exact time on the clock, so we use 'at'.",
+        t: "in + month / year · on + day / date · at + clock time" },
+      { q: "The ball rolled ___ the table and fell on the floor.", o: ["off", "of", "in", "at"], a: 0,
+        e: "The ball moved away from the top of the table and fell down. 'Off' means moving away from a surface. 'Of' is a different word that means 'belonging to'.",
+        t: "off the table (moving away) · a cup of tea (of = belonging)" },
+      { q: "I like reading, ___ my sister likes drawing.", o: ["so", "because", "but", "or"], a: 2,
+        e: "The sentence shows two different things that two people like. 'But' joins two ideas that are different.",
+        t: "but = different or opposite ideas" },
+      { q: "The ground was wet ___ it had rained all night.", o: ["so", "because", "but", "although"], a: 1,
+        e: "Why was the ground wet? Because it had rained all night. 'Because' gives the reason.",
+        t: "If you can ask 'Why?', the answer starts with 'because'." },
+      { q: "Ravi studied hard, ___ he did well in his test.", o: ["because", "or", "but", "so"], a: 3,
+        e: "Studying hard came first. Doing well was the result. 'So' shows what happened as a result.",
+        t: "reason + so + result" },
+      { q: "Mum bought some apples ___ a bunch of bananas.", o: ["and", "but", "so", "or"], a: 0,
+        e: "Mum bought both things. 'And' adds one more thing to the list.",
+        t: "and = adding · or = choosing · but = different" },
+      { q: "Please wash your hands ___ you eat, so that germs don't get into your food.", o: ["before", "after", "because", "so"], a: 0,
+        e: "To keep germs out of your food, your hands must be clean first. So you wash them before you eat.",
+        t: "Read to the end of the sentence. The clue is often at the end." }
+    ]},
+    { name: "Punctuation & Spelling", blurb: "Capital letters, end marks, commas, apostrophes and tricky words.", qs: [
+      { q: "Which sentence is written correctly?", o: ["We went to the zoo on monday.", "we went to the zoo on Monday.", "We went to the zoo on Monday.", "We went to the Zoo on Monday."], a: 2,
+        e: "A sentence starts with a capital letter. Days of the week, like Monday, always have a capital letter. 'Zoo' is an ordinary word, so it does not.",
+        t: "Capitals: start of a sentence, names, places, days, months, and 'I'" },
+      { q: "Which word is spelt correctly?", o: ["freind", "friend", "frend", "firend"], a: 1,
+        e: "It is spelt f-r-i-e-n-d. A trick: a friend is there till the END. The word ends in 'end'.",
+        t: "fri + END" },
+      { q: "Choose the correct punctuation mark: Can you help me carry this bag___", o: [".", "!", "?", ","], a: 2,
+        e: "This sentence asks someone to do something and waits for an answer (yes or no). Questions end with a question mark.",
+        t: "Sentences starting with Can, Will, Do, Is or Are are often questions." },
+      { q: "Choose the best punctuation mark: Ouch! That really hurt___", o: ["?", "!", ",", "."], a: 1,
+        e: "This shows a strong feeling of pain. Strong feelings end with an exclamation mark. It is not a question.",
+        t: "Strong feeling → !" },
+      { q: "___ going to the market with Mum.", o: ["Its", "Im", "I'm", "Im'"], a: 2,
+        e: "I'm is the short form of 'I am'. The apostrophe takes the place of the missing letter 'a'.",
+        t: "I'm = I am · don't = do not · can't = cannot" },
+      { q: "The children put on ___ raincoats.", o: ["there", "their", "they're", "thier"], a: 1,
+        e: "The raincoats belong to the children, so we use 'their'. 'There' means a place. 'They're' means 'they are'. 'Thier' is a spelling mistake.",
+        t: "their = belongs to them · there = place · they're = they are" },
+      { q: "We saw many ___ at the farm.", o: ["ponys", "ponies", "ponyes", "poneys"], a: 1,
+        e: "When a word ends in a consonant + y, change the y to i and add -es. pony → ponies.",
+        t: "baby → babies, lady → ladies, but toy → toys" },
+      { q: "Which day is spelt correctly?", o: ["Wednesday", "Wensday", "Wednsday", "Wedensday"], a: 0,
+        e: "It is spelt W-e-d-n-e-s-d-a-y. We don't say the first 'd' clearly, so many people forget it. Say it in parts: Wed-nes-day.",
+        t: "Wed + nes + day" },
+      { q: "Which sentence uses a comma correctly?", o: ["Yes I would like some cake.", "Yes, I would like some cake.", "Yes I, would like some cake.", "Yes I would, like some cake."], a: 1,
+        e: "When a sentence starts with 'Yes' or 'No', put a comma right after it.",
+        t: "Yes, ... · No, ... · Well, ..." },
+      { q: "Which sentence is punctuated correctly?", o: ["Ben asked, “Can I play too?”", "Ben asked “can I play too?”", "Ben asked, “Can I play too”?", "Ben asked, Can I play too?"], a: 0,
+        e: "Put a comma after 'asked'. The spoken words start with a capital letter. The question mark goes inside the speech marks, because it belongs to what Ben said.",
+        t: "said / asked, “Capital ... ?”" }
+    ]},
+    { name: "Comprehension", blurb: "Read the story carefully, then answer. You can scroll back up to check.",
+      passage: { title: "The Missing Lunch Box", paras: [
+        "It was Monday, and Wei Ming was excited. Grandma had packed his favourite fried bee hoon in his blue lunch box. He grabbed it from the table and rushed out of the house to catch the school bus.",
+        "At recess, Wei Ming opened his bag. His lunch box was not there! He searched every pocket twice. His stomach growled loudly, and his face turned red as his classmates looked at him.",
+        "“What's wrong?” asked his classmate, Nadia. When Wei Ming told her, she broke her sandwich in half and gave him the bigger piece. “We can share,” she said with a smile.",
+        "After school, Wei Ming found his lunch box sitting on a seat of the school bus. Mr Lee, the bus driver, had kept it safe for him. “You dropped this in such a hurry this morning,” he said.",
+        "The next day, Wei Ming asked Grandma to pack two curry puffs instead of one. At recess, he gave one to Nadia."
+      ]},
+      qs: [
+      { q: "What food did Grandma pack for Wei Ming on Monday?", o: ["Curry puffs", "Fried bee hoon", "A sandwich", "Fried rice"], a: 1,
+        e: "Paragraph 1 says Grandma packed 'his favourite fried bee hoon'. The sandwich was Nadia's, and the curry puffs were packed the next day.",
+        t: "Check WHICH day and WHOSE food the question asks about." },
+      { q: "What colour was Wei Ming's lunch box?", o: ["Red", "Green", "Blue", "Yellow"], a: 2,
+        e: "Paragraph 1 says 'his blue lunch box'. Red is the colour his face turned, not the lunch box.",
+        t: "Find the exact words in the story." },
+      { q: "Why did Wei Ming rush out of the house?", o: ["He had to catch the school bus", "He wanted to see Nadia", "Grandma told him to run", "It was raining"], a: 0,
+        e: "Paragraph 1 says he 'rushed out of the house to catch the school bus'. The word 'to' tells us the reason.",
+        t: "'to + action' often gives the reason: He rushed out to catch the bus." },
+      { q: "'His stomach growled loudly.' This tells us that Wei Ming was", o: ["angry", "hungry", "sick", "sleepy"], a: 1,
+        e: "When we are hungry, our stomach makes a rumbling noise. Wei Ming had no lunch at recess, so he was hungry.",
+        t: "The body gives clues: stomach growls = hungry, yawning = sleepy" },
+      { q: "Why did Wei Ming's face turn red?", o: ["He felt embarrassed", "He was hot from running", "He was angry with Grandma", "He had a fever"], a: 0,
+        e: "His stomach growled loudly and his classmates looked at him. When people look at us at an awkward moment, we feel embarrassed and our face can turn red.",
+        t: "Face turns red = embarrassed or shy (sometimes angry, so check the story)" },
+      { q: "How do we know that Nadia was generous?", o: ["She asked what was wrong", "She gave Wei Ming the bigger half of her sandwich", "She smiled at him", "She sat next to him"], a: 1,
+        e: "Generous means happy to share and give. Nadia shared her sandwich, and she even gave Wei Ming the bigger piece.",
+        t: "Prove a character word with an action from the story." },
+      { q: "Where was the lunch box found?", o: ["In Wei Ming's bag", "In the classroom", "On a seat of the school bus", "At Grandma's house"], a: 2,
+        e: "Paragraph 4 says he 'found his lunch box sitting on a seat of the school bus'.",
+        t: "For 'where' questions, look for place words." },
+      { q: "Who kept the lunch box safe?", o: ["Nadia", "Grandma", "Wei Ming's teacher", "Mr Lee, the bus driver"], a: 3,
+        e: "Paragraph 4 says 'Mr Lee, the bus driver, had kept it safe for him.'",
+        t: "Check WHO did what." },
+      { q: "In paragraph 4, what does 'in such a hurry' mean?", o: ["very quickly, without being careful", "very slowly", "very happily", "very quietly"], a: 0,
+        e: "Wei Ming rushed to catch the bus. Because he was moving so fast and not paying attention, he dropped his lunch box.",
+        t: "in a hurry = rushing" },
+      { q: "Why did Wei Ming ask Grandma for two curry puffs?", o: ["He was extra hungry", "So he could give one to Nadia to thank her", "The bee hoon was finished", "Mr Lee wanted one"], a: 1,
+        e: "Nadia shared her food with him when he had none. The next day, he gave one curry puff to Nadia. He was saying thank you by sharing back.",
+        t: "Think: what happened earlier in the story that explains this action?" }
+    ]}
+  ]
 }];
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -340,7 +522,7 @@ function save() {
   if (!cloudDoc) return;
   clearTimeout(cloudTimer);
   cloudTimer = setTimeout(() => {
-    cloudDoc.set({ answers: state.answers, set: state.set, day: state.day, updated: Date.now() })
+    cloudDoc.set({ answers: state.answers, set: state.set, day: state.day, seenDays: state.seenDays, updated: Date.now() })
       .then(() => setSaved("Saved to your account."))
       .catch(() => setSaved("Saved on this device only."));
   }, 400);
@@ -361,7 +543,10 @@ async function connectCloud() {
     const ref = db.doc("data/users/" + id + "/progress");
     const snap = await ref.get();
     const remote = snap.exists ? snap.data() : null;
-    if (remote && remote.answers && mergeAnswers(remote.answers)) render();
+    if (remote && remote.answers && mergeAnswers(remote.answers)) {
+      if (state.set === 0 && !dayStarted(state.day)) state.set = openingSet(state.day);
+      render();
+    }
     cloudDoc = ref;
     save();
   } catch (e) { setSaved("Saved on this device."); }
@@ -374,56 +559,121 @@ function setStats(d, s) {
   return { done, right, total: qs.length };
 }
 
+// Review = the questions answered wrongly on the previous day. Yesterday's score never changes;
+// review answers are stored under their own keys.
+function reviewItems(d) {
+  if (d < 1) return [];
+  const prev = d - 1, items = [];
+  DAYS[prev].sets.forEach((set, s) => set.qs.forEach((q, qi) => {
+    const a = state.answers[key(prev, s, qi)];
+    if (a !== undefined && a !== q.a) items.push({ q, set, k: "r" + d + "-" + key(prev, s, qi) });
+  }));
+  return items;
+}
+function reviewStats(d) {
+  const items = reviewItems(d); let done = 0, right = 0;
+  items.forEach(it => { const a = state.answers[it.k]; if (a !== undefined) { done++; if (a === it.q.a) right++; } });
+  return { done, right, total: items.length };
+}
+function dayStarted(d) { return Object.keys(state.answers).some(k => k.startsWith(d + "-")); }
+
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function stemHTML(s) { return esc(s).replace("___", '<span class="blank" aria-label="blank"></span>'); }
+function passageHTML(set) {
+  return `<article class="passage"><h3>${esc(set.passage.title)}</h3>` +
+    set.passage.paras.map((p, i) => `<p><span class="pnum">${i + 1}</span>${esc(p)}</p>`).join("") + `</article>`;
+}
+
+// From Day 2 on, choices are rotated so the right answer lands on a balanced A-B-C-D pattern
+// and never sits in the same spot twice in a row. Day 1 keeps the order already seen.
+// Saved answers store the original choice number, so the order never affects marking.
+const SPOTS = [2, 0, 3, 1, 3, 0, 2, 1, 0, 3];
+function choiceOrder(n, correct, slot) {
+  const order = [...Array(n).keys()];
+  if (slot == null) return order;
+  const shift = ((SPOTS[slot % SPOTS.length] - correct) % n + n) % n;
+  return order.map((_, p) => order[((p - shift) % n + n) % n]);
+}
+
+function qHTML(q, num, k, tag, slot) {
+  const chosen = state.answers[k];
+  const answered = chosen !== undefined;
+  const ok = answered && chosen === q.a;
+  const order = choiceOrder(q.o.length, q.a, slot);
+  const rightLetter = LETTERS[order.indexOf(q.a)];
+  const opts = order.map((oi, p) => {
+    let cls = "opt";
+    if (answered) cls += oi === q.a ? " right" : oi === chosen ? " wrong" : " faded";
+    return `<button type="button" class="${cls}" data-k="${k}" data-o="${oi}" ${answered ? "disabled" : ""}>
+      <span class="k">${LETTERS[p]}</span><span class="v">${esc(q.o[oi])}</span></button>`;
+  }).join("");
+  const note = !answered ? "" : `<div class="note ${ok ? "ok" : "no"}">
+      <div class="verdict">${ok ? "Correct! Well done." : "Not quite. The answer is " + rightLetter + ": " + esc(q.o[q.a])}</div>
+      <p class="why">${esc(q.e)}</p>
+      <p class="tip"><b>Remember</b>${esc(q.t)}</p></div>`;
+  return `<li class="q"><span class="num">${num}</span>${answered ? `<span class="mark ${ok ? "ok" : "no"}" aria-hidden="true">${ok ? "✓" : "✗"}</span>` : ""}
+    ${tag ? `<div class="qtag">${esc(tag)}</div>` : ""}<p class="stem">${stemHTML(q.q)}</p>
+    <div class="opts" role="group" aria-label="Choices for question ${num}">${opts}</div>${note}</li>`;
+}
+
+function renderDays() {
+  document.getElementById("dayNav").innerHTML = DAYS.map((d, i) =>
+    `<button type="button" data-day="${i}" aria-current="${i === state.day}">${esc(d.label)}</button>`).join("");
+}
 
 function renderNav() {
   const day = DAYS[state.day];
-  document.getElementById("setNav").innerHTML = day.sets.map((s, i) => {
+  const chips = [];
+  if (state.day > 0) {
+    const rs = reviewStats(state.day);
+    const fin = rs.total > 0 && rs.done === rs.total;
+    chips.push(`<button type="button" data-set="-1" aria-current="${state.set === -1}">
+      <span class="n">Review</span><span class="t">Yesterday's mistakes</span>
+      <span class="p ${fin ? "done" : ""}">${rs.total === 0 ? "none" : fin ? rs.right + "/" + rs.total + " ✓" : rs.done + "/" + rs.total}</span></button>`);
+  }
+  day.sets.forEach((s, i) => {
     const st = setStats(state.day, i);
     const finished = st.done === st.total;
-    return `<button type="button" data-set="${i}" aria-current="${i === state.set}">
+    chips.push(`<button type="button" data-set="${i}" aria-current="${i === state.set}">
       <span class="n">Set ${i + 1}</span><span class="t">${esc(s.name)}</span>
-      <span class="p ${finished ? "done" : ""}">${finished ? st.right + "/10 ✓" : st.done + "/10"}</span></button>`;
-  }).join("");
+      <span class="p ${finished ? "done" : ""}">${finished ? st.right + "/10 ✓" : st.done + "/10"}</span></button>`);
+  });
+  const nav = document.getElementById("setNav");
+  nav.innerHTML = chips.join("");
+  nav.style.gridTemplateColumns = `repeat(${chips.length}, minmax(0, 1fr))`;
   let right = 0, total = 0;
   day.sets.forEach((s, i) => { const st = setStats(state.day, i); right += st.right; total += st.total; });
   document.getElementById("tallyScore").textContent = right + " / " + total;
   document.getElementById("dayLabel").textContent = "Primary 3 · " + day.label;
 }
 
-function renderSheet() {
+function reviewSheet() {
+  const items = reviewItems(state.day);
+  const prevLabel = DAYS[state.day - 1].label;
+  let html = `<div class="sheet-head"><h2>Review: ${esc(prevLabel)} mistakes</h2>
+    <p>These are the questions you got wrong in ${esc(prevLabel)}. Try them again before today's sets. Your ${esc(prevLabel)} score stays the same. This is extra practice.</p></div>`;
+  if (!items.length) {
+    const msg = dayStarted(state.day - 1) ? `No mistakes to fix from ${esc(prevLabel)}. Well done!` : `You haven't answered any ${esc(prevLabel)} questions yet, so there is nothing to review.`;
+    return html + `<div class="summary"><p>${msg}</p><div class="row"><button type="button" class="btn" data-act="goto" data-set="0">Start Set 1</button></div></div>`;
+  }
+  const passageSets = [...new Set(items.filter(it => it.set.passage).map(it => it.set))];
+  passageSets.forEach(set => { html += `<details class="reread"><summary>Read “${esc(set.passage.title)}” again</summary>${passageHTML(set)}</details>`; });
+  html += `<ol class="qs">` + items.map((it, i) => qHTML(it.q, i + 1, it.k, prevLabel + " · " + it.set.name, i + 7)).join("") + `</ol>`;
+  const rs = reviewStats(state.day);
+  if (rs.done === rs.total) {
+    const msg = rs.right === rs.total ? "You fixed every mistake from yesterday. That's real learning!"
+      : `You fixed ${rs.right} of ${rs.total}. Ask a grown-up to go through the red ones with you.`;
+    html += `<div class="summary"><div class="score ${rs.right === rs.total ? "good" : ""}">${rs.right} / ${rs.total} fixed</div><p>${msg}</p>
+      <div class="row"><button type="button" class="btn" data-act="goto" data-set="0">Start Set 1</button></div></div>`;
+  }
+  return html;
+}
+
+function setSheet() {
   const set = DAYS[state.day].sets[state.set];
   let html = `<div class="sheet-head"><h2>Set ${state.set + 1}: ${esc(set.name)}</h2><p>${esc(set.blurb)}</p></div>`;
-  if (set.passage) {
-    html += `<article class="passage"><h3>${esc(set.passage.title)}</h3>` +
-      set.passage.paras.map((p, i) => `<p><span class="pnum">${i + 1}</span>${esc(p)}</p>`).join("") + `</article>`;
-  }
-  html += `<ol class="qs">` + set.qs.map((q, qi) => {
-    const chosen = state.answers[key(state.day, state.set, qi)];
-    const answered = chosen !== undefined;
-    const ok = answered && chosen === q.a;
-    const opts = q.o.map((o, oi) => {
-      let cls = "opt";
-      if (answered) {
-        if (oi === q.a) cls += " right";
-        else if (oi === chosen) cls += " wrong";
-        else cls += " faded";
-      }
-      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}" ${answered ? "disabled" : ""}>
-        <span class="k">${LETTERS[oi]}</span><span class="v">${esc(o)}</span></button>`;
-    }).join("");
-    let note = "";
-    if (answered) {
-      note = `<div class="note ${ok ? "ok" : "no"}">
-        <div class="verdict">${ok ? "Correct! Well done." : "Not quite. The answer is " + LETTERS[q.a] + ": " + esc(q.o[q.a])}</div>
-        <p class="why">${esc(q.e)}</p>
-        <p class="tip"><b>Remember</b>${esc(q.t)}</p></div>`;
-    }
-    return `<li class="q"><span class="num">${qi + 1}</span>${answered ? `<span class="mark ${ok ? "ok" : "no"}" aria-hidden="true">${ok ? "✓" : "✗"}</span>` : ""}
-      <p class="stem">${stemHTML(q.q)}</p><div class="opts" role="group" aria-label="Choices for question ${qi + 1}">${opts}</div>${note}</li>`;
-  }).join("") + `</ol>`;
-
+  if (set.passage) html += passageHTML(set);
+  html += `<ol class="qs">` + set.qs.map((q, qi) => qHTML(q, qi + 1, key(state.day, state.set, qi), null, state.day === 0 ? null : qi + state.set * 3 + state.day * 7)).join("") + `</ol>`;
   const st = setStats(state.day, state.set);
   if (st.done === st.total) {
     const msg = st.right === 10 ? "Full marks! Excellent work."
@@ -432,10 +682,12 @@ function renderSheet() {
       : "This set was tricky. Read every red note slowly with a grown-up.";
     const last = state.set === DAYS[state.day].sets.length - 1;
     html += `<div class="summary"><div class="score ${st.right >= 8 ? "good" : ""}">${st.right} / 10</div><p>${msg}</p>
-      <div class="row">${last ? `<button type="button" class="btn" data-act="final">See final score</button>` : `<button type="button" class="btn" data-act="next">Go to Set ${state.set + 2}</button>`}</div></div>`;
+      <div class="row">${last ? `<button type="button" class="btn" data-act="final">See final score</button>` : `<button type="button" class="btn" data-act="goto" data-set="${state.set + 1}">Go to Set ${state.set + 2}</button>`}</div></div>`;
   }
-  document.getElementById("sheet").innerHTML = html;
+  return html;
 }
+
+function renderSheet() { document.getElementById("sheet").innerHTML = state.set === -1 ? reviewSheet() : setSheet(); }
 
 function renderFinal() {
   const day = DAYS[state.day];
@@ -454,6 +706,9 @@ function renderFinal() {
     : right >= 25 ? "A solid effort. Spend a few minutes on the red notes in your weakest set."
     : "Today was hard, and that's how we learn. Go through the red notes with a grown-up.";
   const weakest = complete ? rows.slice().sort((a, b) => a.right - b.right)[0] : null;
+  const rs = reviewStats(state.day);
+  const reviewLine = state.day > 0 && rs.total > 0
+    ? `<p><b>Review:</b> ${rs.done === rs.total ? `fixed ${rs.right} of ${rs.total} mistakes from ${esc(DAYS[state.day - 1].label)}` : `${rs.done} of ${rs.total} mistakes from ${esc(DAYS[state.day - 1].label)} tried so far`} (not part of the 50).</p>` : "";
   document.getElementById("final").innerHTML = `
     <div class="eyebrow" id="finalTitle">${complete ? "Final score" : "Score so far"} · ${esc(day.label)}</div>
     <div class="big ${complete && right >= 38 ? "good" : ""}">${right}<small> / ${total}</small></div>
@@ -461,24 +716,30 @@ function renderFinal() {
     <p>${msg}</p>
     <table><tbody>${rows.map(r => `<tr class="${r.done === r.total ? (r.right >= 8 ? "high" : r.right < 6 ? "low" : "") : ""}">
       <td>Set ${r.i + 1}: ${esc(r.name)}</td><td>${r.done === r.total ? r.right + " / 10" : r.right + " / 10 (" + r.done + " done)"}</td></tr>`).join("")}</tbody></table>
-    ${weakest && weakest.right < 10 ? `<p><b>Practise next:</b> ${esc(weakest.name)} (${weakest.right} / 10).</p>` : ""}`;
+    ${weakest && weakest.right < 10 ? `<p><b>Practise next:</b> ${esc(weakest.name)} (${weakest.right} / 10).</p>` : ""}
+    ${reviewLine}`;
 }
 
-function render() { renderNav(); renderSheet(); renderFinal(); }
+function render() { renderDays(); renderNav(); renderSheet(); renderFinal(); }
+function scrollToSets() { document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" }); }
+function openingSet(d) { return d > 0 && reviewItems(d).length && reviewStats(d).done < reviewStats(d).total ? -1 : 0; }
 
+document.getElementById("dayNav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-day]"); if (!b) return;
+  state.day = +b.dataset.day; state.set = openingSet(state.day); save(); render();
+});
 document.getElementById("setNav").addEventListener("click", e => {
   const b = e.target.closest("button[data-set]"); if (!b) return;
-  state.set = +b.dataset.set; save(); render();
-  document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" });
+  state.set = +b.dataset.set; save(); render(); scrollToSets();
 });
 document.getElementById("sheet").addEventListener("click", e => {
   const opt = e.target.closest("button.opt");
   if (opt && !opt.disabled) {
-    state.answers[key(state.day, state.set, +opt.dataset.q)] = +opt.dataset.o;
+    if (state.answers[opt.dataset.k] === undefined) state.answers[opt.dataset.k] = +opt.dataset.o;
     save(); render(); return;
   }
   const act = e.target.closest("button[data-act]"); if (!act) return;
-  if (act.dataset.act === "next") { state.set++; save(); render(); document.getElementById("setNav").scrollIntoView({ block: "start", behavior: "smooth" }); }
+  if (act.dataset.act === "goto") { state.set = +act.dataset.set; save(); render(); scrollToSets(); }
   if (act.dataset.act === "final") document.getElementById("final").scrollIntoView({ block: "start", behavior: "smooth" });
 });
 
@@ -487,8 +748,12 @@ function start(data) {
   if (saved && saved.answers) state = Object.assign(state, saved);
   const local = load();
   if (local && local.answers) mergeAnswers(local.answers);
+  if (!(state.seenDays >= DAYS.length)) {
+    state.day = DAYS.length - 1; state.set = openingSet(state.day); state.seenDays = DAYS.length;
+  }
   if (!DAYS[state.day]) state.day = 0;
-  if (!DAYS[state.day].sets[state.set]) state.set = 0;
+  if (state.set === -1 && state.day === 0) state.set = 0;
+  if (state.set !== -1 && !DAYS[state.day].sets[state.set]) state.set = 0;
   render();
   connectCloud();
 }
