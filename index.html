@@ -43,8 +43,8 @@ h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 6vw
 .tally { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .tally b { font-family: var(--f-display); font-size: 22px; }
 
-nav.days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-nav.days button { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--rule); background: transparent; color: var(--ink-soft); cursor: pointer; }
+nav.days { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+nav.days button { flex: none; font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--rule); background: transparent; color: var(--ink-soft); cursor: pointer; }
 nav.days button[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 nav.days button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .qtag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pen-red); margin-bottom: 4px; }
@@ -849,6 +849,178 @@ const DAYS = [{
         t: "Story = characters + events. Facts = true information about a topic." }
     ]}
   ]
+}, {
+  label: "Day 5",
+  sets: [
+    { name: "Grammar", blurb: "Past tense, good/better/best, a/an traps, hers, teeth, already and ago.", qs: [
+      { q: "Last night, I ___ a strange noise outside my window.", o: ["hear", "heard", "hears", "heared"], a: 1,
+        e: "'Last night' is in the past. 'Hear' is a tricky word: its past tense is 'heard', not 'heared'.",
+        t: "hear → heard · say → said · make → made" },
+      { q: "My parents ___ to the market every Sunday.", o: ["goes", "go", "going", "gone"], a: 1,
+        e: "'My parents' means two people, the same as 'they'. With they, we do not add -s: they go.",
+        t: "he / she / it goes · I / you / we / they go" },
+      { q: "Mei's drawing is ___ than mine.", o: ["good", "gooder", "better", "best"], a: 2,
+        e: "We are comparing two drawings. 'Good' is a special word: it changes to 'better' when we compare two things, and 'best' for three or more. 'Gooder' is not a word.",
+        t: "good → better → best · bad → worse → worst" },
+      { q: "Every pupil must wear ___ uniform.", o: ["a", "an", "some", "many"], a: 0,
+        e: "This is a trap! 'Uniform' starts with the letter u, but it sounds like 'you'. That is not a vowel sound, so we use 'a': a uniform.",
+        t: "Listen to the SOUND, not the letter: a uniform, a unicorn, but an umbrella" },
+      { q: "Whose bag is this? It is ___.", o: ["her", "hers", "she", "her's"], a: 1,
+        e: "When no thing comes after the word, we use 'hers': It is hers. There is never an apostrophe in 'hers'.",
+        t: "her bag → hers · my bag → mine · your bag → yours" },
+      { q: "The dentist cleaned all my ___.", o: ["tooths", "teeth", "teeths", "toothes"], a: 1,
+        e: "More than one tooth is 'teeth'. The word changes in the middle instead of adding -s.",
+        t: "tooth → teeth · foot → feet · goose → geese" },
+      { q: "Who ___ the window?", o: ["break", "broke", "breaked", "broken"], a: 1,
+        e: "The window is already broken, so it happened in the past. The past tense of 'break' is 'broke'. 'Broken' needs a helper word, like 'has broken'.",
+        t: "break → broke → (has) broken" },
+      { q: "I have ___ finished my homework, so I can play now.", o: ["yet", "already", "since", "ago"], a: 1,
+        e: "The homework is done, earlier than expected. 'Already' means it has happened before now. 'Yet' is used in questions and 'not' sentences: I haven't finished yet.",
+        t: "I have already finished. · I haven't finished yet." },
+      { q: "We ___ to Malaysia two years ago.", o: ["have gone", "went", "go", "will go"], a: 1,
+        e: "'Two years ago' tells us exactly when it happened in the past. With 'ago', we use the simple past tense: went.",
+        t: "... ago → simple past (went, ate, saw)" },
+      { q: "Which sentence is correct?", o: ["There is three cats on the roof.", "There are three cats on the roof.", "There are three cat on the roof.", "There be three cats on the roof."], a: 1,
+        e: "Three cats means more than one, so we use 'are'. 'Cat' also needs -s because there are three.",
+        t: "There is + one · There are + many (and the word takes -s)" }
+    ]},
+    { name: "Vocabulary", blurb: "Word meanings, opposites, baby animals and -er words.", qs: [
+      { q: "The old shop was so filthy that nobody wanted to go in. What does 'filthy' mean?", o: ["very dirty", "very old", "very small", "very dark"], a: 0,
+        e: "Nobody wanted to go in, so the shop must be unpleasant. Filthy means very, very dirty.",
+        t: "Strong words: filthy (very dirty), spotless (very clean)" },
+      { q: "Which word is the OPPOSITE of 'difficult'?", o: ["hard", "easy", "tricky", "long"], a: 1,
+        e: "Difficult means hard to do. Easy means simple to do. 'Hard' and 'tricky' mean nearly the same as difficult.",
+        t: "Cross out the words that mean the same first." },
+      { q: "Which word means the SAME as 'scared'?", o: ["frightened", "brave", "excited", "calm"], a: 0,
+        e: "Scared and frightened both mean feeling afraid. Brave and calm are close to the opposite.",
+        t: "Afraid words: scared, frightened, terrified" },
+      { q: "What is a baby cat called?", o: ["a puppy", "a kitten", "a calf", "a cub"], a: 1,
+        e: "A baby cat is a kitten. A puppy is a baby dog, a calf is a baby cow, and a cub is a baby lion or bear.",
+        t: "cat → kitten · dog → puppy · cow → calf · lion → cub" },
+      { q: "The audience applauded at the end of the concert. What does 'applauded' mean?", o: ["clapped their hands", "left quickly", "fell asleep", "sang along"], a: 0,
+        e: "At the end of a concert, people show they enjoyed it by clapping. Applauded means clapped their hands.",
+        t: "Think about what usually happens at that moment." },
+      { q: "A person who teaches is a teacher. A person who bakes is a ___.", o: ["baking", "baker", "bakes", "bakery"], a: 1,
+        e: "Adding -er to an action word can make a word for the person who does it: teach → teacher, bake → baker. A bakery is the shop, not the person.",
+        t: "-er = the person who does it (farmer, driver, singer)" },
+      { q: "Which word is the OPPOSITE of 'remember'?", o: ["recall", "forget", "think", "know"], a: 1,
+        e: "To remember is to keep something in your mind. To forget is to lose it from your mind. 'Recall' means the same as remember.",
+        t: "remember ↔ forget" },
+      { q: "The tired boy dragged his feet slowly up the stairs. Which word best shows that he was tired?", o: ["boy", "dragged", "stairs", "up"], a: 1,
+        e: "'Dragged' means pulled along heavily, without lifting properly. That is how we move our feet when we are very tired.",
+        t: "Action words can show feelings: dragged (tired), skipped (happy), stomped (angry)" },
+      { q: "Which word describes how something FEELS when you touch it?", o: ["rough", "loud", "sour", "bright"], a: 0,
+        e: "Rough is about touch, like sandpaper. Loud is a sound, sour is a taste and bright is about seeing.",
+        t: "Touch: rough, smooth, soft, prickly" },
+      { q: "Which word does NOT belong with the others?", o: ["Monday", "Friday", "Sunday", "January"], a: 3,
+        e: "Monday, Friday and Sunday are days of the week. January is a month, so it does not belong.",
+        t: "Find what most of the words share, then spot the odd one out." }
+    ]},
+    { name: "Prepositions & Connectors", blurb: "on, opposite, from/to, arrive at, afraid of, good at, in case, while, even though.", qs: [
+      { q: "The family photo is hanging ___ the wall.", o: ["on", "in", "at", "above"], a: 0,
+        e: "The photo is fixed to the surface of the wall. For things on a surface, we use 'on'.",
+        t: "on the wall, on the table, on the floor" },
+      { q: "The bakery is ___ the bank, on the other side of the road.", o: ["opposite", "behind", "inside", "under"], a: 0,
+        e: "'On the other side of the road' means the two shops face each other. That is 'opposite'.",
+        t: "opposite = facing, on the other side" },
+      { q: "The plane is flying ___ Singapore to Japan.", o: ["from", "at", "on", "since"], a: 0,
+        e: "The plane starts in Singapore and ends in Japan. We use 'from' for the starting place and 'to' for the end.",
+        t: "from (start) ... to (end)" },
+      { q: "We arrived ___ the airport early.", o: ["at", "to", "in", "on"], a: 0,
+        e: "We say 'arrive at' a place like a building or station. We never say 'arrive to'. For a big place like a city or country, we say 'arrive in': arrive in Japan.",
+        t: "arrive at the airport · arrive in Tokyo" },
+      { q: "My little brother is afraid ___ the dark.", o: ["of", "from", "at", "with"], a: 0,
+        e: "Some words always go with the same small word. We are always 'afraid of' something.",
+        t: "afraid of · good at · interested in · proud of" },
+      { q: "Priya is very good ___ drawing.", o: ["at", "in", "on", "for"], a: 0,
+        e: "When we talk about a skill, we say 'good at': good at drawing, good at maths.",
+        t: "afraid of · good at · interested in · proud of" },
+      { q: "I brought a jacket ___ it gets cold in the cinema.", o: ["in case", "so", "but", "unless"], a: 0,
+        e: "It might get cold, so I am ready just in case it does. 'In case' means to be prepared if something happens.",
+        t: "in case = to be ready if it happens" },
+      { q: "Please wash your cup ___ you have finished drinking.", o: ["after", "before", "until", "during"], a: 0,
+        e: "You can only wash the cup once you are done drinking. 'After' means later than.",
+        t: "before = earlier · after = later" },
+      { q: "Dad read the newspaper ___ Mum cooked lunch.", o: ["while", "so", "unless", "until"], a: 0,
+        e: "Both things were happening at the same time. 'While' joins two actions that happen at the same time.",
+        t: "while = at the same time as" },
+      { q: "___ he was very tired, Ravi finished his homework.", o: ["Even though", "Because", "So", "Unless"], a: 0,
+        e: "You would expect a tired boy to stop. But Ravi finished anyway. 'Even though' shows something surprising. It means the same as 'although'.",
+        t: "even though = although (never add 'but')" }
+    ]},
+    { name: "Punctuation & Spelling", blurb: "Capitals for festivals, aren't, homophones, -ey plurals and speech marks.", qs: [
+      { q: "Which sentence is written correctly?", o: ["We celebrate Hari Raya and Christmas.", "We celebrate hari raya and christmas.", "we celebrate Hari Raya and Christmas.", "We Celebrate Hari Raya and Christmas."], a: 0,
+        e: "Names of festivals, like Hari Raya, Christmas and Deepavali, always start with capital letters. 'Celebrate' is an ordinary word.",
+        t: "Capitals: festivals, names, places, days, months" },
+      { q: "Which word is spelt correctly?", o: ["diffrent", "different", "diferent", "differant"], a: 1,
+        e: "It is spelt d-i-f-f-e-r-e-n-t. Think of it as 'differ' + 'ent'. There are two f's and two e's after them.",
+        t: "differ + ent = different" },
+      { q: "They ___ coming to the party.", o: ["are'nt", "aren't", "arent", "ar'ent"], a: 1,
+        e: "Aren't is the short form of 'are not'. The apostrophe goes where the 'o' in 'not' was taken out.",
+        t: "aren't = are not · isn't = is not · wasn't = was not" },
+      { q: "Mum used ___ and eggs to bake a cake.", o: ["flower", "flour", "flor", "flowr"], a: 1,
+        e: "'Flour' is the white powder we bake with. A 'flower' grows in the garden. They sound the same but mean different things.",
+        t: "flour → bake · flower → garden" },
+      { q: "What will you ___ to the party?", o: ["where", "wear", "were", "ware"], a: 1,
+        e: "We mean the clothes you put on, so we use 'wear'. 'Where' asks about a place, and 'were' is the past of 'are'.",
+        t: "wear clothes · where = place · were = past of are" },
+      { q: "We saw many ___ at the zoo.", o: ["monkies", "monkeys", "monkeyes", "monkees"], a: 1,
+        e: "Monkey ends in a vowel + y (e + y). For these words, just add -s: monkeys. Only consonant + y changes to -ies, like pony → ponies.",
+        t: "vowel + y → add s (monkeys, toys, days) · consonant + y → ies (babies)" },
+      { q: "The ___ toys were all over the floor. (There is one child.)", o: ["childs", "child's", "childs'", "childrens'"], a: 1,
+        e: "The toys belong to one child, so we add apostrophe + s: the child's toys.",
+        t: "one owner → 's" },
+      { q: "Choose the best punctuation mark: Please close the door___", o: [".", "?", "!", ","], a: 0,
+        e: "This is a calm, polite request telling someone what to do. It does not ask a question or shout, so it ends with a full stop.",
+        t: "Calm request → . · Shouting or strong feeling → !" },
+      { q: "Which sentence uses commas correctly?", o: ["She washed, dried and folded the clothes.", "She washed dried and folded the clothes.", "She washed, dried, and, folded the clothes.", "She, washed dried and folded the clothes."], a: 0,
+        e: "This is a list of three actions. Put a comma between them, and use 'and' before the last one instead of a comma.",
+        t: "action, action and action" },
+      { q: "Which sentence is punctuated correctly?", o: ["“Let's go,” said Mum, “or we'll be late.”", "“Let's go” said Mum “or we'll be late.”", "“Let's go,” said Mum, “Or we'll be late.”", "Let's go, said Mum, or we'll be late."], a: 0,
+        e: "Mum says one sentence that is split in two by 'said Mum'. Use commas on both sides of 'said Mum'. The second part is the same sentence carrying on, so 'or' starts with a small letter.",
+        t: "A split sentence carries on with a small letter." }
+    ]},
+    { name: "Comprehension", blurb: "Read the story carefully, then answer. You can scroll back up to check.",
+      passage: { title: "The Sports Day Race", paras: [
+        "Aisyah had practised running every evening for a month. This year, she really wanted to win the 100-metre race at Sports Day.",
+        "On the big day, the stands were packed with parents waving flags. Aisyah's heart thumped as she stood at the starting line. Beside her was Clara, the fastest runner in Primary 3.",
+        "“On your marks, get set, go!” Aisyah shot forward. She and Clara were neck and neck. Then, just ten metres from the finish line, Clara tripped and fell.",
+        "Aisyah could have kept running and won. Instead, she stopped, turned back and helped Clara to her feet. Together, they jogged to the finish line and came in last.",
+        "The crowd stood up and cheered louder than for any other race. At the end of the day, the principal gave Aisyah a special award for sportsmanship. Aisyah smiled. It felt even better than a gold medal."
+      ]},
+      qs: [
+      { q: "How did Aisyah get ready for Sports Day?", o: ["She practised running every evening for a month", "She watched running videos", "She trained with Clara", "She bought new shoes"], a: 0,
+        e: "Paragraph 1 says: 'Aisyah had practised running every evening for a month.'",
+        t: "Find the exact sentence before you choose." },
+      { q: "'Aisyah's heart thumped as she stood at the starting line.' How did she feel?", o: ["Nervous", "Bored", "Sleepy", "Angry"], a: 0,
+        e: "Our heart beats hard and fast when we are nervous or excited. She was about to race the fastest runner, so she was nervous.",
+        t: "The body shows feelings: heart thumping = nervous, yawning = bored or sleepy" },
+      { q: "Who was Clara?", o: ["Aisyah's sister", "The fastest runner in Primary 3", "The principal", "A teacher"], a: 1,
+        e: "Paragraph 2 says: 'Clara, the fastest runner in Primary 3.'",
+        t: "Words just after a name often tell you who the person is." },
+      { q: "In paragraph 3, what does 'neck and neck' mean?", o: ["Level with each other", "Far behind", "Holding hands", "Touching necks"], a: 0,
+        e: "In a race, 'neck and neck' means two runners are side by side, with neither one ahead. It doesn't mean their necks were really touching.",
+        t: "Some phrases don't mean exactly what the words say. These are called idioms." },
+      { q: "What happened ten metres before the finish line?", o: ["Clara tripped and fell", "Aisyah tripped and fell", "The race was stopped", "It started to rain"], a: 0,
+        e: "Paragraph 3 says: 'just ten metres from the finish line, Clara tripped and fell.' It was Clara, not Aisyah.",
+        t: "Check WHO did what." },
+      { q: "What did Aisyah do when Clara fell?", o: ["She kept running and won", "She stopped and helped Clara up", "She called a teacher", "She started to cry"], a: 1,
+        e: "Paragraph 4 says she 'stopped, turned back and helped Clara to her feet'. The story says she COULD have kept running, but she didn't.",
+        t: "'could have ... Instead' tells you what did NOT happen." },
+      { q: "Where did Aisyah and Clara come in the race?", o: ["First", "Second", "Last", "They did not finish"], a: 2,
+        e: "Paragraph 4 says they 'jogged to the finish line and came in last'.",
+        t: "Read to the end of the paragraph." },
+      { q: "Why did the crowd cheer so loudly?", o: ["Aisyah won the race", "They were impressed that Aisyah helped Clara", "Clara won the race", "Sports Day was over"], a: 1,
+        e: "The two girls came in last, but the crowd cheered the loudest. They were cheering for Aisyah's kindness in helping Clara, not for the winner.",
+        t: "Sometimes the answer isn't written out. Think about what made this race special." },
+      { q: "What does 'sportsmanship' mean?", o: ["Being fair and kind to others in a game", "Running very fast", "Winning many medals", "Having good sports shoes"], a: 0,
+        e: "Aisyah got the award for helping Clara instead of winning. So sportsmanship means playing fairly and caring about others, even when you are competing.",
+        t: "Use what the character did to understand the new word." },
+      { q: "'It felt even better than a gold medal.' What does this show about Aisyah?", o: ["She was proud that she did the right thing", "She still wanted a gold medal", "She did not like her award", "She was very tired"], a: 0,
+        e: "Aisyah smiled. Helping Clara made her feel happier than winning would have. She was proud of her choice.",
+        t: "Ask: why is the character smiling at the end?" }
+    ]}
+  ]
 }];
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -963,6 +1135,8 @@ function qHTML(q, num, k, tag, slot) {
 function renderDays() {
   document.getElementById("dayNav").innerHTML = DAYS.map((d, i) =>
     `<button type="button" data-day="${i}" aria-current="${i === state.day}">${esc(d.label)}</button>`).join("");
+  const cur = document.querySelector('#dayNav [aria-current="true"]');
+  if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.offsetLeft - 40;
 }
 
 function renderNav() {
