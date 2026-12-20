@@ -21,6 +21,11 @@ saving progress and the final score.
    - `t`: one short line to remember, ideally a pattern (e.g. `in + month · on + date · at + clock time`).
    - Exactly one choice must be clearly right. Re-read every question for a second defensible answer and rewrite it if there is one.
    - Don't reuse a question from an earlier day. Re-test a topic with new sentences. About 2–3 questions a day should revisit earlier topics on purpose.
+   - **Sundays are review days** (Singapore date; Day 21 on Sun 20 Dec 2026 was the first). On a Sunday, write
+     no new topics: all 40 non-comprehension questions re-test earlier topics with new sentences, favouring the
+     trickiest (irregular past tenses, is/are agreement, for vs since, in/on/at, plurals, apostrophes, homophones,
+     connectors). Start each set's `blurb` with "Review:" and mark the log line `(REVIEW day)`.
+     If the user has reported weak topics, build the review around those. Monday to Saturday stay new-topic days.
    - Comprehension: alternate stories and fact passages. Include at least one each of: a feelings or character question, word meaning in context, a "why" question, and a NOT, sequencing or main-idea question. Fact passages must be accurate.
 4. Insert the new day object before the final `}];` of `DAYS`.
 5. Run `node tools/validate.js` and fix anything it reports.
